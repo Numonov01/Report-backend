@@ -1,30 +1,30 @@
 {
   "users": [
     {
-      "id": 1,
-      "fullName": "System Admin",
-      "password": "$2b$10$GL1payJRdO1a6jmyufS0LO33oOS9kHhY1iTH87Z9NvqMeZo0qgbiy",
-      "role": "worker",
-      "email": "admin@gmail.com",
-      "status": true,
-      "phone": "+998900000001",
-      "workPlace": "",
-      "about": "",
-      "avatarUrl": null,
-      "createdAt": "2026-02-19T12:10:00.000Z"
-    },
-    {
       "id": 2,
       "fullName": "Numonov Tohir",
       "password": "$2b$10$1HcY4nuB5inpqkBlgUb2COC970c4EomaT2HsQCqBh06icQC04LgrC",
       "role": "admin",
       "email": "numonovtokhir@gmail.com",
       "status": true,
-      "phone": "+998900027967",
+      "phone": "+998900027966",
       "workPlace": "Sector Technology",
       "about": "test",
       "avatarUrl": "/uploads/avatars/1771490382461-755027935.jpg",
       "createdAt": "2026-02-19T08:14:23.980Z"
+    },
+    {
+      "id": 3,
+      "fullName": "Qadirbaev Gafur",
+      "password": "$2b$10$JzCzgXbxAgkpBdcygDrR0eTirCw075s1ZDg9d7TsJgvtbIOOkMPXO",
+      "role": "admin",
+      "email": "gafurkadirbaev@gmail.com",
+      "status": true,
+      "phone": "+998943210855",
+      "workPlace": "",
+      "about": "Tarmoq administratori",
+      "avatarUrl": "/uploads/avatars/1771502106381-658027493.jpg",
+      "createdAt": "2026-02-19T11:53:51.163Z"
     }
   ],
   "reports": [
