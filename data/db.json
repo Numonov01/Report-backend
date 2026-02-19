@@ -1,0 +1,66 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "fullName": "System Admin",
+      "password": "$2b$10$GL1payJRdO1a6jmyufS0LO33oOS9kHhY1iTH87Z9NvqMeZo0qgbiy",
+      "role": "worker",
+      "email": "admin@gmail.com",
+      "status": true,
+      "phone": "+998900000001",
+      "workPlace": "",
+      "about": "",
+      "avatarUrl": null,
+      "createdAt": "2026-02-19T12:10:00.000Z"
+    },
+    {
+      "id": 2,
+      "fullName": "Numonov Tohir",
+      "password": "$2b$10$1HcY4nuB5inpqkBlgUb2COC970c4EomaT2HsQCqBh06icQC04LgrC",
+      "role": "admin",
+      "email": "numonovtokhir@gmail.com",
+      "status": true,
+      "phone": "+998900027967",
+      "workPlace": "Sector Technology",
+      "about": "test",
+      "avatarUrl": "/uploads/avatars/1771490382461-755027935.jpg",
+      "createdAt": "2026-02-19T08:14:23.980Z"
+    }
+  ],
+  "reports": [
+    {
+      "id": 2,
+      "objectName": "Green House",
+      "clientName": "Karimova Dilnoza",
+      "reportNumber": "2",
+      "position": "Menejer",
+      "status": "Jarayonda",
+      "phone": "952147899",
+      "note": "Kafolat 6 yil | Manzil: Toshkent shahar, Yashnobod tumani, Go‘zal ko‘chasi 125 uy | Xizmat: Domofon o‘rnatish | Mahsulotlar: Video domofon monitor (7 dyuym), Tashqi chaqiruv paneli (kamera bilan), Elektr qulf (magnitli)",
+      "agreedPayment": 5000000,
+      "paidAmount": 2500000,
+      "debt": 2500000,
+      "dueDate": "25.05.2026",
+      "paymentType": "Perechislenie",
+      "userId": 1,
+      "createdAt": "2026-02-19T12:30:00.000Z"
+    },
+    {
+      "id": 3,
+      "objectName": "eqwe",
+      "clientName": "wrq",
+      "reportNumber": "rwq",
+      "position": "r32",
+      "status": "Yangi",
+      "phone": "+998900027966",
+      "note": "rwqrqw | Manzil: rwq | Xizmat: rwq | Mahsulotlar: erarwq",
+      "agreedPayment": 423543,
+      "paidAmount": 3554,
+      "debt": 419989,
+      "dueDate": "22.02.2026",
+      "paymentType": "Karta",
+      "userId": 1,
+      "createdAt": "2026-02-19T07:49:18.952Z"
+    }
+  ]
+}
