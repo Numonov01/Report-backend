@@ -103,7 +103,6 @@ const deleteUserService = async (id) => {
     const db = await (0, json_db_1.readDb)();
     const userIndex = getUserIndexOrThrow(id, db.users);
     const [deletedUser] = db.users.splice(userIndex, 1);
-    db.reports = db.reports.filter((report) => report.userId !== id);
     await (0, json_db_1.writeDb)(db);
     const { password, ...sanitized } = deletedUser;
     return sanitizeUser(sanitized);

@@ -3,13 +3,13 @@
     {
       "id": 2,
       "fullName": "Numonov Tohir",
-      "password": "$2b$10$1HcY4nuB5inpqkBlgUb2COC970c4EomaT2HsQCqBh06icQC04LgrC",
+      "password": "$2b$10$b/5gydoP2qz8enG6/kaQTu39crbw3j7VI90fxk8w8Z1CYkiLIKuXy",
       "role": "admin",
       "email": "numonovtokhir@gmail.com",
       "status": true,
       "phone": "+998900027966",
       "workPlace": "Sector Technology",
-      "about": "test",
+      "about": "Frontend developer",
       "avatarUrl": "/uploads/avatars/1771490382461-755027935.jpg",
       "createdAt": "2026-02-19T08:14:23.980Z"
     },
@@ -18,13 +18,39 @@
       "fullName": "Qadirbaev Gafur",
       "password": "$2b$10$JzCzgXbxAgkpBdcygDrR0eTirCw075s1ZDg9d7TsJgvtbIOOkMPXO",
       "role": "admin",
-      "email": "gafurkadirbaev@gmail.com",
+      "email": "gafurkadirbayev@gmail.com",
       "status": true,
       "phone": "+998943210855",
-      "workPlace": "",
+      "workPlace": "Sector Technology",
       "about": "Tarmoq administratori",
       "avatarUrl": "/uploads/avatars/1771502106381-658027493.jpg",
       "createdAt": "2026-02-19T11:53:51.163Z"
+    },
+    {
+      "id": 4,
+      "fullName": "test",
+      "password": "$2b$10$pidbwJSmi1v2Xzj8QTq15ehb6xQE2zx5NlixfLSNMXKXI0Vs.UQ0W",
+      "role": "worker",
+      "email": "demo@minimals.cc",
+      "status": true,
+      "phone": "+998901234567",
+      "workPlace": "",
+      "about": "",
+      "avatarUrl": null,
+      "createdAt": "2026-02-23T08:33:36.811Z"
+    },
+    {
+      "id": 5,
+      "fullName": "Asel Tursunboyeva",
+      "password": "$2b$10$tB/1u3ykHj2fKLSrW7j1uei9XGAmhW3DjanHUDjYYfIABZUmgAzEi",
+      "role": "manager",
+      "email": "aseltursunboyeva620@gmail.com",
+      "status": true,
+      "phone": "+998996115877",
+      "workPlace": "",
+      "about": "",
+      "avatarUrl": null,
+      "createdAt": "2026-02-23T09:36:10.620Z"
     }
   ],
   "reports": [
@@ -61,6 +87,29 @@
       "paymentType": "Karta",
       "userId": 1,
       "createdAt": "2026-02-19T07:49:18.952Z"
+    }
+  ],
+  "instruments": [
+    {
+      "id": 1,
+      "name": "Гадже",
+      "status": "new",
+      "quantity": 4,
+      "statusCounts": {
+        "new": 1,
+        "old": 2,
+        "repair": 1,
+        "broken": 0
+      },
+      "unit": "dona",
+      "location": "ombor a",
+      "note": "test",
+      "imageUrls": [
+        "/uploads/instruments/1771843084709-538617842.png",
+        "/uploads/instruments/1771843084713-51166560.png"
+      ],
+      "createdAt": "2026-02-23T10:38:04.719Z",
+      "updatedAt": "2026-02-23T10:38:04.719Z"
     }
   ]
 }

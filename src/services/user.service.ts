@@ -166,7 +166,6 @@ export const deleteUserService = async (id: number) => {
   const userIndex = getUserIndexOrThrow(id, db.users);
 
   const [deletedUser] = db.users.splice(userIndex, 1);
-  // db.reports = db.reports.filter((report) => report.userId !== id);
   await writeDb(db);
 
   const { password, ...sanitized } = deletedUser;

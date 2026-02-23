@@ -32,7 +32,31 @@ export interface DbReport {
   createdAt: string;
 }
 
+export type InstrumentStatus = "new" | "old" | "repair" | "broken";
+
+export interface InstrumentStatusCounts {
+  new: number;
+  old: number;
+  repair: number;
+  broken: number;
+}
+
+export interface DbInstrument {
+  id: number;
+  name: string;
+  status: InstrumentStatus;
+  quantity: number;
+  statusCounts: InstrumentStatusCounts;
+  unit: string;
+  location: string;
+  note: string;
+  imageUrls: string[];
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface JsonDatabase {
   users: DbUser[];
   reports: DbReport[];
+  instruments: DbInstrument[];
 }

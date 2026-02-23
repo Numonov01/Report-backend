@@ -43,6 +43,7 @@ const createDefaultDb = async () => {
             },
         ],
         reports: [],
+        instruments: [],
     };
 };
 const toNumber = (value, fallback) => {
@@ -75,9 +76,77 @@ const normalizeRole = (role) => {
     }
     return "worker";
 };
+const normalizeInstrumentStatus = (value) => {
+    const normalized = String(value ?? "")
+        .trim()
+        .toLowerCase()
+        .replace(/[’']/g, "")
+        .replace(/\s+/g, " ");
+    if (["new", "yangi", "active"].includes(normalized)) {
+        return "new";
+    }
+    if (["old", "eski", "used"].includes(normalized)) {
+        return "old";
+    }
+    if (["repair", "tamir", "tamir talab", "tamir kerak"].includes(normalized)) {
+        return "repair";
+    }
+    if (["broken", "ishdan chiqqan", "nosoz", "inactive"].includes(normalized)) {
+        return "broken";
+    }
+    return "new";
+};
+const normalizeInstrumentStatusCounts = (rawCounts, fallbackStatus, fallbackQuantity) => {
+    const countsObject = typeof rawCounts === "object" && rawCounts !== null ? rawCounts : {};
+    const counts = {
+        new: Math.max(toNumber(countsObject.new, 0), 0),
+        old: Math.max(toNumber(countsObject.old, 0), 0),
+        repair: Math.max(toNumber(countsObject.repair, 0), 0),
+        broken: Math.max(toNumber(countsObject.broken, 0), 0),
+    };
+    const hasAnyCount = Object.values(counts).some((value) => value > 0);
+    if (hasAnyCount) {
+        return counts;
+    }
+    return {
+        new: fallbackStatus === "new" ? fallbackQuantity : 0,
+        old: fallbackStatus === "old" ? fallbackQuantity : 0,
+        repair: fallbackStatus === "repair" ? fallbackQuantity : 0,
+        broken: fallbackStatus === "broken" ? fallbackQuantity : 0,
+    };
+};
+const resolvePrimaryStatus = (counts) => {
+    if (counts.new > 0) {
+        return "new";
+    }
+    if (counts.old > 0) {
+        return "old";
+    }
+    if (counts.repair > 0) {
+        return "repair";
+    }
+    if (counts.broken > 0) {
+        return "broken";
+    }
+    return "new";
+};
 const normalizeDb = (raw) => {
     const users = Array.isArray(raw?.users) ? raw.users : [];
     const reports = Array.isArray(raw?.reports) ? raw.reports : [];
+    const instruments = Array.isArray(raw?.instruments) ? raw.instruments : [];
+    const normalizeImageUrls = (instrument) => {
+        if (Array.isArray(instrument?.imageUrls)) {
+            return instrument.imageUrls
+                .filter((value) => typeof value === "string")
+                .map((value) => value.trim())
+                .filter(Boolean);
+        }
+        if (typeof instrument?.imageUrl === "string" &&
+            instrument.imageUrl.trim()) {
+            return [instrument.imageUrl.trim()];
+        }
+        return [];
+    };
     return {
         users: users.map((user, index) => ({
             id: toNumber(user?.id, index + 1),
@@ -114,6 +183,30 @@ const normalizeDb = (raw) => {
                 paymentType: String(report?.paymentType ?? ""),
                 userId: toNumber(report?.userId, 0),
                 createdAt: String(report?.createdAt ?? new Date().toISOString()),
+            };
+        }),
+        instruments: instruments.map((instrument, index) => {
+            const fallbackQuantity = Math.max(toNumber(instrument?.quantity, 0), 0);
+            const fallbackStatus = normalizeInstrumentStatus(instrument?.status);
+            const statusCounts = normalizeInstrumentStatusCounts(instrument?.statusCounts, fallbackStatus, fallbackQuantity);
+            const quantity = statusCounts.new +
+                statusCounts.old +
+                statusCounts.repair +
+                statusCounts.broken;
+            return {
+                id: toNumber(instrument?.id, index + 1),
+                name: String(instrument?.name ?? ""),
+                status: resolvePrimaryStatus(statusCounts),
+                quantity,
+                statusCounts,
+                unit: String(instrument?.unit ?? "dona"),
+                location: String(instrument?.location ?? ""),
+                note: String(instrument?.note ?? ""),
+                imageUrls: normalizeImageUrls(instrument),
+                createdAt: String(instrument?.createdAt ?? new Date().toISOString()),
+                updatedAt: String(instrument?.updatedAt ??
+                    instrument?.createdAt ??
+                    new Date().toISOString()),
             };
         }),
     };

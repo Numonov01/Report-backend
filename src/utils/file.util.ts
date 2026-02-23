@@ -21,3 +21,15 @@ export const deleteUploadedFileByUrl = async (fileUrl?: string | null) => {
     return;
   }
 };
+
+export const deleteUploadedFilesByUrls = async (
+  fileUrls?: Array<string | null | undefined>,
+) => {
+  if (!Array.isArray(fileUrls) || !fileUrls.length) {
+    return;
+  }
+
+  await Promise.all(
+    fileUrls.map((fileUrl) => deleteUploadedFileByUrl(fileUrl)),
+  );
+};
